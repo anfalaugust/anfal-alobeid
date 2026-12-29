@@ -779,7 +779,7 @@
     /* ============================================================
        CONTACT + FOOTER
        ============================================================ */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 70px); margin-top: 22px; align-items: start; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 70px); margin-top: 22px; align-items: center; }
     .avail { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip, #fff); }
     .avail i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.5); animation: ping 2s infinite; }
     @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
@@ -838,6 +838,8 @@
       .d-grid .dimg { margin-top: 16px; }
     }
     html, body { overflow-x: clip; }
+    .spinner { pointer-events: none; } .chip { pointer-events: auto; }
+    .foot-row { padding-top: 28px; }
   </style>
 </head>
 <body>
@@ -849,7 +851,7 @@
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="brand" href="#" aria-label="Back to top">ANFAL ALOBEID</a>
+    <div class="brand" aria-hidden="true"></div>
     <div class="nav-right">
       <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -889,7 +891,7 @@
                 <div class="code">CS · KSU</div>
               </div>
               <div class="name">Anfal<br/>Alobeid</div>
-              <div class="role">Computer Science Student</div>
+              <div class="role">Final-year CS Student</div>
               <div class="meta"><small>AI · DATA · DEV</small><b>No. 2026</b></div>
               <div class="art">
                 <i style="left:-14px;top:14px;width:62px;height:26px;border-radius:13px;background:#c4b5fd"></i>
@@ -944,7 +946,7 @@
     </div>
 
     <div class="stats" id="stats">
-      <div class="stat"><div class="num"><span data-count="11">0</span></div><div class="lbl">Projects built</div></div>
+      <div class="stat"><div class="num"><span data-count="11">0</span>+</div><div class="lbl">Projects built</div></div>
       <div class="stat"><div class="num"><span data-count="8">0</span></div><div class="lbl">Certifications</div></div>
       <div class="stat"><div class="num"><span data-count="7">0</span></div><div class="lbl">Programming languages</div></div>
     </div>
@@ -1023,7 +1025,7 @@
           <label>Name<input name="name" placeholder="Your name" required /></label>
           <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
         </div>
-        <label>Subject<input name="subject_line" placeholder="Internship opportunity" /></label>
+        <label>Subject<input name="subject_line" placeholder="Co-op opportunity" /></label>
         <label>Message<textarea name="message" rows="5" placeholder="Write your message..." required></textarea></label>
         <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="ct-status" id="ctStatus" role="status"></div>
@@ -1033,9 +1035,8 @@
   </section>
 
   <footer class="foot">
-    <div class="foot-big">Anfal Alobeid</div>
     <div class="foot-row">
-      <span>Built by Anfal &middot; 2026</span>
+      <span>Anfal Alobeid &middot; <span id="today"></span></span>
       <a href="#" id="toTop">Back to top &uarr;</a>
     </div>
   </footer>
@@ -1341,7 +1342,7 @@
     const PROJ = [
       { id: 'saaf', size: '', cat: ['ai', 'soft'], tag: 'Graduation project', title: "Sa'af", sub: 'Date palm disease classification', num: '97.34%', unit: 'accuracy', right: 'Team Lead' },
       { id: 'cv-for-developers', size: '', cat: ['ai'], tag: 'SDAIA', title: 'CV for Developers', sub: 'Object detection with YOLO11', num: '5', unit: 'CV tasks', right: 'Solo project' },
-      { id: 'flight-delay', size: '', cat: ['ai'], tag: 'Data mining', title: 'Flight Delay Prediction', sub: 'Classification models', num: '539K', unit: 'flights', right: 'AUC 0.77' },
+      { id: 'flight-delay', size: '', cat: ['ai', 'research'], tag: 'Data mining', title: 'Flight Delay Prediction', sub: 'Classification models', num: '539K', unit: 'flights', right: 'AUC 0.77' },
       { id: 'mindspark', size: '', cat: ['design'], tag: 'Human-computer interaction', title: 'MindSpark', sub: 'Brain-training app for kids', num: '93%', unit: 'task success', right: 'Figma' },
       { id: 'wijha', size: '', cat: ['soft'], tag: 'Internet technologies', title: 'Wijha', sub: 'Tour booking website', num: '15', unit: 'tours', right: 'PHP · MySQL' },
       { id: 'secure-web', size: '', cat: ['soft'], tag: 'Computer security', title: 'Secure Web App', sub: 'Attack and defend a Flask app', num: '5', unit: 'vulnerabilities fixed', right: 'Flask' },
@@ -1349,7 +1350,7 @@
       { id: 'airspire', size: '', cat: ['design'], tag: 'Systems analysis', title: 'AirSpire', sub: 'Goal tracking prototype', num: '5', unit: 'deliverables', right: 'Figma' },
       { id: 'art-event', size: '', cat: ['soft'], tag: 'Database systems', title: 'Art Event System', sub: 'Database + Java app', num: '5', unit: 'entities', right: 'MySQL' },
       { id: 'seam-carving', size: '', cat: ['soft'], tag: 'Algorithms', title: 'Content-Aware Resizing', sub: 'Seam carving in Java', num: '3', unit: 'algorithms', right: 'Java' },
-      { id: 'ai-drug-regulation', size: '', cat: ['research'], tag: 'Research', title: 'AI in Drug Development', sub: 'Regulation & ethics paper', num: '108', unit: 'survey responses', right: 'Team of 2' }
+      { id: 'ai-drug-regulation', size: '', cat: ['research'], tag: 'Research', title: 'AI in Drug Development', sub: 'Regulation & ethics paper', num: '108', unit: 'survey responses', right: 'Team of 4' }
     ];
     const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
     const bento = document.getElementById('bento');
@@ -1412,7 +1413,7 @@
         <div><h2>What <em>I did</em></h2><ul class="did">${d.did.map(x => `<li>${x}</li>`).join('')}</ul></div>
       </section>
       ${d.bars ? sec(`${d.barsTitle.split(' ')[0]} <em>${d.barsTitle.split(' ').slice(1).join(' ')}</em>`, `<div class="bars">${d.bars.map(b => `
-          <div class="bar-row ${b.best ? 'best' : ''}"><div class="bar-name">${b.name}${b.best ? ' <i>best</i>' : ''}${b.mine ? ' <i class="mine">my model</i>' : ''}</div>
+          <div class="bar-row ${b.best ? 'best' : ''}"><div class="bar-name">${b.name}${b.best ? ' <i>best</i>' : ''}</div>
           ${b.vals.map(v => `<div class="bar"><span>${v[0]}</span><div class="track"><div class="fill" style="--v:${v[1]}%"></div></div><b>${v[1]}%</b></div>`).join('')}</div>`).join('')}</div>`) : ''}
       ${d.pairs ? sec('Attack <em>→ fix</em>', `<div class="pairs">${d.pairs.map(p => `<div class="pair"><span class="bad">${p[0]}</span><span class="arr">→</span><span class="good">${p[1]}</span></div>`).join('')}</div>`) : ''}
       ${d.tables ? sec('Database <em>tables</em>', `<div class="tbls">${d.tables.map(t => `<div class="tbl"><b>${t}</b><i></i><i></i><i></i></div>`).join('')}</div>`) : ''}
@@ -1538,7 +1539,7 @@
       } catch (err) { st.className = 'ct-status err'; st.textContent = 'Something went wrong. Please try again or message me on LinkedIn.'; }
       lbl.textContent = 'Send message';
     });
-    document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('today').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('toTop').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
 
 

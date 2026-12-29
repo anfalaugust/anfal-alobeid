@@ -125,10 +125,10 @@ const DETAILS = {
   'ai-drug-regulation': {
     kicker: 'CSC 304 · Ethics & Research Methods', title: 'Regulation of AI in Drug Development',
     sub: 'Who is responsible when AI helps make medicine?',
-    chips: ['Team of 2', 'Research'],
+    chips: ['Team of 4', 'Research'],
     kpis: [['108', 'Survey responses'], ['71.2%', 'Trust with regulator approval'], ['65.9%', 'Want a human expert'], ['64.6%', 'Shared responsibility']],
     problem: 'We reviewed past research and surveyed pharmacy students and medication users to understand their worries about AI-made medicines and what would make them trust them.',
-    did: ['Worked equally with my teammate on all parts of the research'],
+    did: ['Worked with my team of 4 on all parts of the research'],
     feats: [['Human in the loop', '65.9% want an expert involved in every stage.'], ['Biggest risk', '43.2% fear AI being misused to make harmful drugs.'], ['Trust', '71.2% would trust AI medicines more if approved by regulators.']],
     stack: ['Literature review', 'Survey analysis', 'Google Scholar', 'Microsoft Office']
   }
